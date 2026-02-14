@@ -154,7 +154,7 @@
 
     <div class="btn-group">
       <button class="btn btn-yes" onclick="goPage2()">Yes 💕</button>
-      <button class="btn btn-no" id="btn-no-1">No way 😤</button>
+      <button class="btn btn-no" id="btn-no-1" data-label="No way 😤">No way 😤</button>
     </div>
   </div>
 
@@ -172,7 +172,7 @@
     <p class="subtitle">So...will you give me a chance? 😿</p>
     <div class="btn-group">
       <button class="btn btn-yes" onclick="goPage3()">Okay,fine 🥰</button>
-      <button class="btn btn-no" id="btn-no-2">I'm not sure 😒</button>
+      <button class="btn btn-no" id="btn-no-2" data-label="I'm not sure 😒">I'm not sure 😒</button>
     </div>
   </div>
 
@@ -213,7 +213,7 @@
     </div>
     <div class="btn-group">
       <button class="btn btn-yes" onclick="goFinal()">Okay, I'll think about it 💖</button>
-      <button class="btn btn-no" id="btn-no-3" style="font-size:0.7rem;padding:8px 12px">No</button>
+      <button class="btn btn-no" id="btn-no-3" data-label="Nope, still no 😤" style="font-size:0.7rem;padding:8px 12px">Nope, still no 😤</button>
     </div>
   </div>
 
@@ -375,7 +375,10 @@
       btn.style.display   = '';
       btn.style.fontSize  = '';
       btn.style.transition = '';
-      // Remove old listeners by cloning
+      
+      // Restore original label
+      if (btn.dataset.label) btn.textContent = btn.dataset.label;
+      // Remove old listeners by cloning (preserves data-label)
       const clone = btn.cloneNode(true);
       btn.parentNode.replaceChild(clone, btn);
     });

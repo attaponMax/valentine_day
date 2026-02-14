@@ -14,7 +14,7 @@
     font-family: 'Itim', 'Kanit', cursive;
     background: var(--cream);
     min-height: 100vh;
-    overflow: hidden;
+    overflow-y: auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -70,6 +70,8 @@
     text-align: center;
     max-width: 400px;
     width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
     box-shadow: 0 20px 60px rgba(255,107,138,0.25), 0 4px 20px rgba(255,107,138,0.15);
     border: 2px solid rgba(255,180,200,0.4);
     animation: cardIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
