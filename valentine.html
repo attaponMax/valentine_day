@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Day 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="hearts-container" id="heartsContainer"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- GIFT BOX INTRO SCREEN -->
+<div id="giftScreen">
+  <div class="gift-title">🎀 มีของขวัญถึงเธอ 🎀</div>
+
+  <div class="gift-wrap" id="giftBox" onclick="openGift()">
+    <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" width="180" height="180">
+
+      <!-- BOX BODY -->
+      <rect x="20" y="90" width="140" height="80" rx="8" fill="#e8456a"/>
+      <rect x="20" y="90" width="140" height="80" rx="8" fill="url(#boxGrad)"/>
+
+      <!-- Box shine -->
+      <rect x="28" y="96" width="50" height="10" rx="4" fill="rgba(255,255,255,0.18)"/>
+
+      <!-- Vertical ribbon on body -->
+      <rect x="82" y="90" width="16" height="80" rx="4" fill="#ffd700"/>
+      <!-- Horizontal ribbon on body -->
+      <rect x="20" y="122" width="140" height="14" rx="4" fill="#ffd700"/>
+      <!-- Ribbon shine -->
+      <rect x="82" y="90" width="6" height="80" rx="3" fill="rgba(255,255,255,0.3)"/>
+
+      <!-- LID group (will animate separately) -->
+      <!-- Lid body -->
+      <rect x="14" y="68" width="152" height="28" rx="8" fill="#c0392b"/>
+      <rect x="14" y="68" width="152" height="28" rx="8" fill="url(#lidGrad)"/>
+      <!-- Lid shine -->
+      <rect x="22" y="73" width="60" height="8" rx="3" fill="rgba(255,255,255,0.2)"/>
+      <!-- Ribbon on lid vertical -->
+      <rect x="82" y="68" width="16" height="28" rx="4" fill="#ffd700"/>
+      <rect x="82" y="68" width="6" height="28" rx="3" fill="rgba(255,255,255,0.3)"/>
+
+      <!-- BOW LEFT loop -->
+      <ellipse cx="68" cy="60" rx="22" ry="14" fill="#ff6b8a" transform="rotate(-30 68 60)"/>
+      <ellipse cx="68" cy="60" rx="14" ry="8" fill="#e8456a" transform="rotate(-30 68 60)"/>
+      <!-- BOW RIGHT loop -->
+      <ellipse cx="112" cy="60" rx="22" ry="14" fill="#ff6b8a" transform="rotate(30 112 60)"/>
+      <ellipse cx="112" cy="60" rx="14" ry="8" fill="#e8456a" transform="rotate(30 112 60)"/>
+      <!-- BOW CENTER knot -->
+      <ellipse cx="90" cy="63" rx="12" ry="10" fill="#ffd700"/>
+      <ellipse cx="90" cy="63" rx="6" ry="5" fill="#ffec6e"/>
+
+      <!-- Small hearts decoration on box -->
+      <text x="30" y="150" font-size="18" opacity="0.7">💕</text>
+      <text x="128" y="145" font-size="14" opacity="0.6">✨</text>
+
+      <defs>
+        <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.15)"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,0.1)"/>
+        </linearGradient>
+        <linearGradient id="lidGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.2)"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,0.08)"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Lid overlay (animates flying off) -->
+    <svg class="gift-lid" id="giftLid" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" width="180" height="180" style="display:none">
+      <rect x="14" y="68" width="152" height="28" rx="8" fill="#c0392b"/>
+      <rect x="14" y="68" width="152" height="28" rx="8" fill="url(#lidGrad2)"/>
+      <rect x="22" y="73" width="60" height="8" rx="3" fill="rgba(255,255,255,0.2)"/>
+      <rect x="82" y="68" width="16" height="28" rx="4" fill="#ffd700"/>
+      <rect x="82" y="68" width="6" height="28" rx="3" fill="rgba(255,255,255,0.3)"/>
+      <ellipse cx="68" cy="60" rx="22" ry="14" fill="#ff6b8a" transform="rotate(-30 68 60)"/>
+      <ellipse cx="68" cy="60" rx="14" ry="8" fill="#e8456a" transform="rotate(-30 68 60)"/>
+      <ellipse cx="112" cy="60" rx="22" ry="14" fill="#ff6b8a" transform="rotate(30 112 60)"/>
+      <ellipse cx="112" cy="60" rx="14" ry="8" fill="#e8456a" transform="rotate(30 112 60)"/>
+      <ellipse cx="90" cy="63" rx="12" ry="10" fill="#ffd700"/>
+      <ellipse cx="90" cy="63" rx="6" ry="5" fill="#ffec6e"/>
+      <defs>
+        <linearGradient id="lidGrad2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.2)"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,0.08)"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="gift-hint">👆 กดเปิดของขวัญ</div>
+</div>
+
+
+<div class="card">
+
+  <!-- PAGE 1: Ask -->
+  <div class="page active" id="page1">
+    <div class="progress">
+      <span class="progress-heart" id="ph1">💗</span>
+      <span class="progress-heart" id="ph2">💗</span>
+      <span class="progress-heart" id="ph3">💗</span>
+      <span class="progress-heart" id="ph4">💗</span>
+      <span class="progress-heart" id="ph5">💗</span>
+    </div>
+    <h1>🥺 Happy Valentine's Day 🥺</h1>
+    <p class="subtitle">วันวาเลนไทน์ ของ้อสักครั้งนะ 🌹</p>
+
+    <div class="character">
+      <!-- Cute hamster SVG -->
+      <svg class="char-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <ellipse cx="60" cy="75" rx="32" ry="28" fill="#f5e6d3"/>
+        <!-- Head -->
+        <ellipse cx="60" cy="50" rx="28" ry="25" fill="#f5e6d3"/>
+        <!-- Cheeks -->
+        <ellipse cx="38" cy="55" rx="10" ry="8" fill="#ffb3ba" opacity="0.6"/>
+        <ellipse cx="82" cy="55" rx="10" ry="8" fill="#ffb3ba" opacity="0.6"/>
+        <!-- Ears -->
+        <ellipse cx="36" cy="30" rx="10" ry="10" fill="#f5e6d3"/>
+        <ellipse cx="84" cy="30" rx="10" ry="10" fill="#f5e6d3"/>
+        <ellipse cx="36" cy="30" rx="6" ry="6" fill="#ffb3ba"/>
+        <ellipse cx="84" cy="30" rx="6" ry="6" fill="#ffb3ba"/>
+        <!-- Eyes - sad puppy eyes -->
+        <ellipse cx="50" cy="48" rx="5" ry="6" fill="#4a3728"/>
+        <ellipse cx="70" cy="48" rx="5" ry="6" fill="#4a3728"/>
+        <circle cx="52" cy="46" r="1.5" fill="white"/>
+        <circle cx="72" cy="46" r="1.5" fill="white"/>
+        <!-- Eyebrows sad -->
+        <path d="M44 40 Q50 37 56 40" stroke="#8a6350" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M64 40 Q70 37 76 40" stroke="#8a6350" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Nose -->
+        <ellipse cx="60" cy="55" rx="3" ry="2" fill="#e8a0a0"/>
+        <!-- Mouth sad -->
+        <path d="M54 61 Q60 58 66 61" stroke="#c97a7a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <!-- Arms up begging -->
+        <path d="M30 78 Q20 68 22 58" stroke="#f5e6d3" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M90 78 Q100 68 98 58" stroke="#f5e6d3" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <!-- Tiny heart -->
+        <text x="53" y="100" font-size="14" fill="#ff6b8a">🙏</text>
+      </svg>
+    </div>
+
+    <div class="message-box">
+      I know I messed things up<br>
+      But my heart only has for you <br>
+      Can I have one more chance? 🥺
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-yes" onclick="goPage2()">Yes 💕</button>
+      <button class="btn btn-no" id="btn-no-1">No way 😤</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2: Promise -->
+  <div class="page" id="page2">
+    <h1>I promise I will... 🌸</h1>
+    <span class="big-emoji">🌷</span>
+    <div class="message-box">
+      ✨ Take care of you<br>
+      🥺 Never make you cry<br>
+      🤗 Never let you feel lonely<br>
+      😴 Send you a message before going to sleep every night<br>
+      💪 Be a better person for you
+    </div>
+    <p class="subtitle">So...will you give me a chance? 😿</p>
+    <div class="btn-group">
+      <button class="btn btn-yes" onclick="goPage3()">Okay,fine 🥰</button>
+      <button class="btn btn-no" id="btn-no-2">I'm not sure 😒</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3: Cute persuade -->
+  <div class="page" id="page3">
+    <h1>Please,I'm begging you... 🐾</h1>
+    <div class="character" style="animation-duration:0.6s">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="75" rx="32" ry="28" fill="#f5e6d3"/>
+        <ellipse cx="60" cy="50" rx="28" ry="25" fill="#f5e6d3"/>
+        <ellipse cx="38" cy="55" rx="10" ry="8" fill="#ffb3ba" opacity="0.8"/>
+        <ellipse cx="82" cy="55" rx="10" ry="8" fill="#ffb3ba" opacity="0.8"/>
+        <ellipse cx="36" cy="30" rx="10" ry="10" fill="#f5e6d3"/>
+        <ellipse cx="84" cy="30" rx="10" ry="10" fill="#f5e6d3"/>
+        <ellipse cx="36" cy="30" rx="6" ry="6" fill="#ffb3ba"/>
+        <ellipse cx="84" cy="30" rx="6" ry="6" fill="#ffb3ba"/>
+        <!-- Bigger teary eyes -->
+        <ellipse cx="50" cy="48" rx="6" ry="7" fill="#4a3728"/>
+        <ellipse cx="70" cy="48" rx="6" ry="7" fill="#4a3728"/>
+        <circle cx="53" cy="45" r="2" fill="white"/>
+        <circle cx="73" cy="45" r="2" fill="white"/>
+        <!-- Tear drops -->
+        <ellipse cx="46" cy="57" rx="2" ry="3" fill="#a8d4f0" opacity="0.8"/>
+        <ellipse cx="74" cy="57" rx="2" ry="3" fill="#a8d4f0" opacity="0.8"/>
+        <ellipse cx="60" cy="55" rx="3" ry="2" fill="#e8a0a0"/>
+        <path d="M53 62 Q60 60 67 62" stroke="#c97a7a" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <text x="44" y="100" font-size="16">🙏😭🙏</text>
+      </svg>
+    </div>
+    <div class="message-box" style="font-size:0.92rem; line-height:1.7; text-align:center;">
+      Ever since you grew cold and drifted away<br>
+      there hasn't been a single day I felt okay.<br>
+      All I do is think of you, every single day —<br>
+      wondering what I can do <br>
+      to bring us back to what we once were...<br>
+      <br>
+      <b>Just one more chance, that's all I ask🥺💕</b>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-yes" onclick="goFinal()">Okay, I'll think about it 💖</button>
+      <button class="btn btn-no" id="btn-no-3" style="font-size:0.7rem;padding:8px 12px">No</button>
+    </div>
+  </div>
+
+  <!-- PAGE FINAL: Yes! -->
+  <div class="page" id="pageFinal">
+    <div class="final-hearts">💖💕💗</div>
+    <h1 class="big-title">Thank you so much!! 🎉</h1>
+    <span class="big-emoji">🥳</span>
+    <div class="message-box">
+      <b>I'm so happy you said yes!!</b><br>
+      I promise I'll never let you down again<br>
+      Happy Valentine's Day, my love 💌<br>
+      <br>
+      🌹 I love you so much 🌹
+    </div>
+    <div class="final-hearts" style="font-size:1.5rem">💝💘💓💞💕</div>
+    <button class="btn btn-yes" style="margin-top:16px;width:100%;font-size:1.2rem" onclick="restart()">
+      🔄 Start over
+    </button>
+  </div>
+
+</div>
+
+<script>
+  let noClickCount = 0;
+
+  // ===== GIFT BOX OPEN =====
+  function openGift() {
+    const box = document.getElementById('giftBox');
+    const screen = document.getElementById('giftScreen');
+    if (box.classList.contains('opening')) return;
+
+    // Show lid overlay and animate it flying
+    const lid = document.getElementById('giftLid');
+    lid.style.display = 'block';
+    box.classList.add('opening');
+
+    // Sparkles burst
+    const emojis = ['💖','✨','💕','🌸','💗','⭐','💫','🎉'];
+    const positions = [
+      {x:-60, y:-80}, {x:60, y:-80}, {x:-90, y:-20},
+      {x:90, y:-20},  {x:0,  y:-100}, {x:-70, y:20},
+      {x:70, y:20},   {x:0,  y:30}
+    ];
+    positions.forEach((pos, i) => {
+      setTimeout(() => {
+        const sp = document.createElement('div');
+        sp.className = 'gift-sparkle';
+        sp.textContent = emojis[i % emojis.length];
+        sp.style.left = (90 + pos.x) + 'px';
+        sp.style.top  = (90 + pos.y) + 'px';
+        sp.style.setProperty('--tx', pos.x + 'px');
+        sp.style.setProperty('--ty', pos.y + 'px');
+        sp.style.animationName = 'none';
+        sp.style.transform = 'translate(0,0) scale(0)';
+        box.appendChild(sp);
+        requestAnimationFrame(() => {
+          sp.style.animation = `sparkleBurst 0.9s ease forwards`;
+          sp.style.transform = `translate(${pos.x * 0.5}px, ${pos.y * 0.5}px) scale(1.2)`;
+        });
+        setTimeout(() => sp.remove(), 1000);
+      }, i * 60);
+    });
+
+    // Transition to main after animation
+    setTimeout(() => {
+      screen.classList.add('hide-out');
+      createHearts();
+      launchConfetti();
+      bindNoButtons();
+    }, 700);
+
+    setTimeout(() => {
+      screen.style.display = 'none';
+    }, 1500);
+  }
+
+
+  // Create floating hearts
+  function createHearts() {
+    const container = document.getElementById('heartsContainer');
+    const emojis = ['💕','💗','💖','💓','❤️','🌸','✨','💫'];
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+      heart.style.animationDuration = (5 + Math.random() * 8) + 's';
+      heart.style.animationDelay = '0s';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 14000);
+    }, 600);
+  }
+
+  // Detect touch device
+  const isMobile = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+  // Bind the correct event to all .btn-no buttons
+  function bindNoButtons() {
+    document.querySelectorAll('.btn-no').forEach(btn => {
+      if (isMobile) {
+        btn.addEventListener('touchstart', function(e) {
+          e.preventDefault();
+          runAway(this);
+        }, { passive: false });
+      } else {
+        btn.addEventListener('mouseover', function() { runAway(this); });
+        btn.addEventListener('click',     function() { runAway(this); });
+      }
+    });
+  }
+
+  // Run away button
+  function runAway(btn) {
+    noClickCount++;
+    const card = document.querySelector('.card');
+    const cardRect = card.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+
+    const maxX = cardRect.width - btnRect.width - 20;
+    const maxY = cardRect.height - btnRect.height - 20;
+
+    const newLeft = 20 + Math.random() * (maxX - 40);
+    const newTop  = 20 + Math.random() * (maxY - 40);
+
+    btn.style.position = 'absolute';
+    btn.style.left = newLeft + 'px';
+    btn.style.top  = newTop  + 'px';
+    btn.style.zIndex = '50';
+    btn.style.transition = 'left 0.18s ease, top 0.18s ease, transform 0.18s ease';
+
+    const newSize = Math.max(0.5, 1 - noClickCount * 0.08);
+    btn.style.transform = `scale(${newSize})`;
+
+    if (noClickCount >= 5) btn.style.display = 'none';
+    if (noClickCount === 3) btn.textContent = 'หยุดกดดิ๊!! 😤';
+    if (noClickCount === 4) btn.textContent = 'พอได้แล้ว!! 🤕';
+  }
+
+  // Progress hearts
+  let heartStep = 0;
+  function fillHeart() {
+    heartStep++;
+    const h = document.getElementById('ph' + heartStep);
+    if (h) { h.classList.add('done'); h.textContent = '💖'; }
+  }
+
+  function goPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    noClickCount = 0;
+    // Reset no buttons position/style
+    document.querySelectorAll('.btn-no').forEach(btn => {
+      btn.style.position  = '';
+      btn.style.left      = '';
+      btn.style.top       = '';
+      btn.style.transform = '';
+      btn.style.display   = '';
+      btn.style.fontSize  = '';
+      btn.style.transition = '';
+      // Remove old listeners by cloning
+      const clone = btn.cloneNode(true);
+      btn.parentNode.replaceChild(clone, btn);
+    });
+    // Re-bind with correct events for this device
+    bindNoButtons();
+  }
+
+  function goPage2() { fillHeart(); fillHeart(); goPage('page2'); }
+  function goPage3() { fillHeart(); fillHeart(); goPage('page3'); }
+  function goFinal() {
+    fillHeart();
+    goPage('pageFinal');
+    launchConfetti();
+  }
+
+  function restart() {
+    heartStep = 0;
+    document.querySelectorAll('.progress-heart').forEach(h => {
+      h.classList.remove('done');
+      h.textContent = '💗';
+    });
+    goPage('page1');
+  }
+
+  // Confetti
+  function launchConfetti() {
+    const container = document.getElementById('confettiContainer');
+    const colors = ['#ff6b8a','#ff9bb0','#ffccd8','#ff3d6b','#ffd700','#ff69b4','#da70d6'];
+    for (let i = 0; i < 80; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (6 + Math.random() * 8) + 'px';
+      piece.style.height = (6 + Math.random() * 8) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+      piece.style.animationDelay = Math.random() * 1.5 + 's';
+      container.appendChild(piece);
+      setTimeout(() => piece.remove(), 5000);
+    }
+  }
+
+  // Hearts started by openGift()
+</script>
+
+</body>
+</html>
